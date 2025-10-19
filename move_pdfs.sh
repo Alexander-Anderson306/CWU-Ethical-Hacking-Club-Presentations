@@ -12,5 +12,5 @@ pdfs=$(find . -name "*.pdf")
 
 #moves all pdfs to PDF_FILES directory
 for pdf in $pdfs; do
-    mv "$pdf" PDF_FILES
+    mv "$pdf" PDF_FILES 2> /dev/null
 done

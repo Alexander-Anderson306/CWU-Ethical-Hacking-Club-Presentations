@@ -1,0 +1,396 @@
+%outline:
+%what is linux
+%what is shell/the terminal
+%BASH (and other shells)
+%cd
+%ls
+%touch and mkdir
+%rm
+%cp and mv
+%cat
+%grep
+%piping and redirection
+%history
+%find
+%apt installer
+%chmod
+%help and man
+%creating an executable script
+%sudo and sudoers
+%password file
+%shadow file
+
+\documentclass{beamer}
+
+\usetheme{CambridgeUS}
+
+%packages
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+
+\title{Linux and Bash Crash Course}
+\author{Alexander}
+\date{\today}
+
+\begin{document}
+
+%title page lol
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\section{What is Linux?}
+
+\begin{frame}{Linux}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \begin{itemize}
+                \item "Linux is a family of open source Unix-like operating systems based on the Linux kernel" - Wikipedia
+                \begin{itemize}
+                    \item Linux is based on Unix (Ken Thompson, Dennis Ritchie)
+                    \item A kernel is the core of the OS (process management, memory management, device management, and system calls)
+                \end{itemize}
+                \item Created by Linus Torvalds (also created Git)
+                \item Open source and free (GNU Public License)
+                \item Many different "distrobutions"
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=0.8\textwidth]{Linux.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Distros}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \begin{itemize}
+                \item Debian
+                \item Arch
+                \item Ubuntu
+                \item Fedora
+                \item Kali
+                \item Hana Montana
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=0.8\textwidth]{DISTRO.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{LOL}
+    \centering
+    \includegraphics[width=0.8\textwidth]{FUNNY.jpg}
+\end{frame}
+
+\begin{frame}{Shell/Terminal}
+    \centering
+    \begin{itemize}
+            \item "An operating system shell is a computer program that provides relatively broad and direct access to the system on which it runs." - Wikipedia
+            \item You use a shell to interact with the OS
+            \item A Shell can be graphical or text based (command line)
+            \item A terminal is a text based shell inwhich you can type commands to interact with the OS
+            \item Common command line shells:
+            \begin{itemize}
+                \item Bash (bourne again shell)
+                \item Zsh (z shell)
+                \item Csh (c shell)
+                \item Fish (Friendly Interactive Shell)
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\section{Important Commands}
+\begin{frame}{cd}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \begin{itemize}
+                \item \textbf{cd} - change directory
+                \item Changes the current working directory to the one specified
+                \item \textbf{.} means current directory
+                \item \textbf{..} means parent directory
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=1\textwidth]{CD.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+
+\begin{frame}{ls}
+    \begin{columns}
+        \begin{column}{0.4\textwidth}
+            \centering
+            \begin{itemize}
+                \item \textbf{ls} - list directory contents
+                \item List the contents of the current directory
+                \item -a shows hidden files
+                \item -l shows long format (file size, permissions, owner, group, date modified)
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.6\textwidth}
+            \centering
+            \includegraphics[width=1\textwidth]{LS.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{touch and mkdir}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \begin{itemize}
+                \item \textbf{touch} - create a file
+                \item \textbf{mkdir} - create a directory
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=1\textwidth]{TOUCH_MKDIR.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{rm}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \begin{itemize}
+                \item \textbf{rm} - remove a file or directory
+                \item -r removes a directory recursively (all files and subdirectories)
+                \item -f (force) removes a file even if it is read-only
+                \item \textbf{BE CAREFUL WITH THIS COMMAND}
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=1\textwidth]{RM.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{cp and mv}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \begin{itemize}
+                \item cp - copy a file or directory
+                \item mv - move a file or directory
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=1\textwidth]{CP_MV.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{cat}
+    \begin{columns}
+        \begin{column}{0.4\textwidth}
+            \centering
+            \begin{itemize}
+                \item \textbf{cat} - concatenate files and print on the standard output
+                \item -n adds line numbers
+                \item -e adds escape sequences
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.6\textwidth}
+            \centering
+            \includegraphics[width=1\textwidth]{CAT.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{grep}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \begin{itemize}
+                \item \textbf{grep} - search for patterns in files
+                \item -i (ignore case)
+                \item -v (invert match)
+                \item -r (recursive)
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=1\textwidth]{GREP.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Piping and Redirection}
+    \begin{itemize}
+        \item \textbf{Piping} – connect the output of one command to the input of another:\\
+        \texttt{command1 | command2}
+        \item \textbf{Redirection} – redirect the output of a command to a file:\\ 
+        \texttt{command1 > file.txt}
+        \item \textbf{Append} – append the output of a command to a file:\\
+        \texttt{command1 >> file.txt}
+        \item \textbf{Input} – redirect the input of a command from a file:\\
+        \texttt{command1 < file.txt}
+        \item \textbf{Standard Input} – \texttt{0<} is the standard input
+        \item \textbf{Standard Output} – \texttt{1>} is the standard output
+        \item \textbf{Standard Error} – \texttt{2>} is the standard error
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Piping and Redirection}
+    \centering
+    \includegraphics[width=0.8\textwidth]{PIPING_REDIRECTION.png}
+\end{frame}
+
+\begin{frame}{clear and history}
+    \begin{itemize}
+        \item \textbf{clear} - clear the terminal
+        \item \textbf{history} - show the command history
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{find}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \begin{itemize}
+                \item \textbf{find} - find files and directories
+                \item -name - search for files with a specific name
+                \item -type - search for files of a specific type
+                \item -size - search for files of a specific size
+                \item -perm - search for files with a specific permissions
+                \item -exec - execute a command on the found files
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=1\textwidth]{FIND.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\section{help and man}
+\begin{frame}{help and man}
+        \centering
+        \begin{itemize}
+            \item Most commands have a help option:\\
+            \textbf{eg: command -h or command --h or command --help}
+            \item \textbf{man} - manual page for a command: \textbf{eg: man command}
+        \end{itemize}
+\end{frame}
+
+\section{Scripting and more}
+\begin{frame}{apt package manager}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \begin{itemize}
+                \item \textbf{apt} - package manager
+                \item installs and removes packages
+                \item \textbf{apt install} - install a package
+                \item \textbf{apt remove} - remove a package
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=1\textwidth]{APT.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{chmod}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \begin{itemize}
+                \item \textbf{chmod} - change the permissions of a file or directory
+                \item Uses binary to specify permissions
+                \begin{itemize}
+                    \item permissions changed with three numbers XXX\\
+                    (user) (group) (other)
+                    \item each number is a 3 digit binary number
+                    \item A 1 in that binary number means the permission is allowed
+                    \item A 0 in that binary number means the permission is not allowed
+                \end{itemize}
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=1\textwidth]{CHMOD.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Creating your first script}
+    \centering
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=1\textwidth]{SCRIPT1.png}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=1\textwidth]{SCRIPT2.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\section{Sudo Privlages and important files}
+\begin{frame}{sudo and sudoers}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \begin{itemize}
+                \item \textbf{sudo} - run a command with admin privileges
+                \item \textbf{sudoers} - file that contains the list of users that can use sudo
+                \item sudo -g - add a user to the sudoers file
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=0.9\textwidth]{SUDO.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{passwd file}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \begin{itemize}
+                \item /etc/passwd 
+                \item contains user account information like the username, user ID (UID), group ID (GID), home directory, and default login shell
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=1\textwidth]{PASSWD.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{shadow file}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \begin{itemize}
+                \item /etc/shadow file 
+                \item file that stores encrypted user passwords and information about password expiration
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \includegraphics[width=1\textwidth]{SHADOW.png}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+
+\end{document}
